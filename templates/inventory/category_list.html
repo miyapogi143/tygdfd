@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head"><div><h1>Categories</h1><p>Organize products by category.</p></div><a class="btn primary" href="{% url 'category_create' %}">+ Add Category</a></div>
+<div class="panel"><table><tr><th>Name</th><th>Description</th><th>Products</th><th>Actions</th></tr>
+{% for c in categories %}<tr><td><b>{{ c.name }}</b></td><td>{{ c.description|default:"—" }}</td><td>{{ c.products.count }}</td><td><a href="{% url 'category_update' c.pk %}">Edit</a> · <a class="danger-text" href="{% url 'category_delete' c.pk %}">Delete</a></td></tr>{% empty %}<tr><td colspan="4">No categories yet.</td></tr>{% endfor %}</table></div>
+{% endblock %}

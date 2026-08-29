@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head"><div><h1>Transactions</h1><p>Every stock movement is recorded here.</p></div><a class="btn primary" href="{% url 'transaction_create' %}">+ Record Transaction</a></div>
+<div class="panel"><table><tr><th>Date</th><th>Product</th><th>Type</th><th>Quantity</th><th>Performed By</th><th>Notes</th></tr>
+{% for t in transactions %}<tr><td>{{ t.created_at|date:"M d, Y H:i" }}</td><td>{{ t.product.name }}</td><td>{{ t.get_transaction_type_display }}</td><td>{{ t.quantity }}</td><td>{{ t.performed_by|default:"—" }}</td><td>{{ t.notes|default:"—" }}</td></tr>
+{% empty %}<tr><td colspan="6">No transactions yet.</td></tr>{% endfor %}</table></div>
+{% endblock %}
